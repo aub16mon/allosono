@@ -358,6 +358,9 @@ function enableMetaPixel(){
   .cal-day.empty{background:none;cursor:default}
   .cal-day.past{opacity:.25;cursor:not-allowed;text-decoration:line-through}
   .cal-day.booked{background:rgba(255,45,142,.12);color:var(--magenta);cursor:not-allowed;border-color:rgba(255,45,142,.28)}
+  .cal-day.half-ret{background:linear-gradient(135deg,rgba(255,45,142,.32) 50%,rgba(255,255,255,.04) 50%)}
+  .cal-day.half-pick{background:linear-gradient(135deg,rgba(255,255,255,.04) 50%,rgba(255,45,142,.32) 50%)}
+  .cal-day.blocked{cursor:not-allowed;color:var(--muted)}
   .cal-day.closed{opacity:.3;cursor:not-allowed;color:var(--muted)}
   .cal-day.avail:hover{border-color:var(--cyan)}
   .cal-day.inrange{background:rgba(35,230,207,.16)}
@@ -791,6 +794,7 @@ function enableMetaPixel(){
               <span><i class="ds" style="background:var(--grad)"></i> Sélection</span>
               <span><i class="ds" style="background:rgba(255,45,142,.5)"></i> Indisponible</span>
               <span><i class="ds" style="background:var(--muted);opacity:.5"></i> Sam/dim : fermé</span>
+              <span><i class="ds" style="background:linear-gradient(135deg,rgba(255,45,142,.55) 50%,rgba(255,255,255,.12) 50%)"></i> Journée partagée : retour le matin, retrait l'après-midi</span>
               <span><i class="ds" style="background:rgba(255,255,255,.12);position:relative"><b style="position:absolute;top:-4px;right:-2px;font-size:.5rem;color:var(--magenta)">★</b></i> Soirée événement</span>
             </div>
             <div class="selinfo" id="selInfo">Chargement des disponibilités…</div>
@@ -1227,7 +1231,7 @@ function nights(a,b){ return Math.round((parse(b)-parse(a))/86400000); }
 const fr = s => s.split('-').reverse().join('/');
 
 /* ====== ÉTAT ====== */
-let periods=[], unavailable=new Set();
+let periods=[], busy=[], dayState=new Map();   // dayState : jour -> 'full' | 'ret' | 'pick'
 let selStart=null, selEnd=null, phase=0;
 let view=new Date(); view.setDate(1);
 const todayStr=ymd(new Date());
@@ -1241,11 +1245,29 @@ async function loadBusy(){
     return (data||[]).map(r=>({start:r.start_date,end:r.end_date,status:r.status}));
   }catch(e){ console.error("Lecture dispos:",e); return []; }
 }
+/* JOURNÉE PARTAGÉE (2026-12-14) : une location occupe les NUITS [retrait, retour).
+   Le jour de retour est libéré le matin, le jour de retrait est pris l'après-midi.
+   Deux locations peuvent donc se succéder le même jour : retour de l'une le matin,
+   retrait de l'autre l'après-midi. Dans le calendrier, la case est coupée en deux.
+   États d'un jour :
+     'full' = occupé toute la journée (au milieu d'une location, ou retour + retrait)
+     'ret'  = retour d'une location le matin   -> retrait possible l'après-midi (jour de DÉBUT seulement)
+     'pick' = retrait d'une location l'après-midi -> retour possible le matin   (jour de FIN seulement) */
 function buildUnavailable(){
-  unavailable=new Set();
-  periods.filter(p=>p.status!=='pending').forEach(p=>{ let d=p.start; while(parse(d)<=parse(p.end)){ unavailable.add(d); d=addDays(d,1);} });
+  busy=periods.filter(p=>p.status!=='pending').map(p=>({start:p.start,end:p.end}));
+  dayState=new Map();
+  const mark=(d,st)=>{ const cur=dayState.get(d); if(!cur) dayState.set(d,st); else if(cur!==st) dayState.set(d,'full'); };
+  busy.forEach(p=>{
+    let d=addDays(p.start,1);
+    while(d<p.end){ dayState.set(d,'full'); d=addDays(d,1); }
+    if(p.start<p.end){ mark(p.start,'pick'); mark(p.end,'ret'); }
+    else dayState.set(p.start,'full');            // donnée anormale (retrait = retour) : jour bloqué
+  });
 }
-function rangeHasConflict(a,b){ let d=a; while(parse(d)<=parse(b)){ if(unavailable.has(d)) return true; d=addDays(d,1);} return false; }
+/* La nuit ds -> ds+1 est-elle libre ? (condition pour un jour de retrait) */
+function canStart(ds){ return !busy.some(p=>p.start<=ds && ds<p.end); }
+/* Chevauchement de nuits entre la sélection [a,b) et une location existante [s,e) */
+function rangeHasConflict(a,b){ return busy.some(p=>a<p.end && p.start<b); }
 
 /* ====== CALENDRIER ====== */
 function renderDow(){ $("#calDow").innerHTML = DOW.map(x=>`<div class="cal-dow">${x}</div>`).join(''); }
@@ -1257,18 +1279,26 @@ function renderCalendar(){
   // Construit une cellule-jour (oom = jour d'un mois adjacent, affiché en atténué)
   function cell(cy,cm,cd,oom){
     const ds=`${cy}-${pad(cm+1)}-${pad(cd)}`;
-    let cls='cal-day';
+    let cls='cal-day'; const tips=[];
     if(oom) cls+=' oom';
     if(ds<todayStr) cls+=' past';
     else{
-      if(isEventNight(ds)) cls+=' event';         // ★ soirée événement (tarif spécial), même un jour fermé
-      if(unavailable.has(ds)) cls+=' booked';
+      if(isEventNight(ds)){ cls+=' event'; tips.push('Soirée événement : tarif spécial'); }   // ★ même un jour fermé
+      const st=dayState.get(ds);
+      if(st==='full') cls+=' booked';
       else if(isWeekendDay(ds)) cls+=' closed';   // sam/dim : aucune remise ni retour
-      else{ cls+=' avail';                        // ouvert du lundi au vendredi
+      else{                                       // jour ouvré : libre ou partagé
+        if(st==='ret'){ cls+=' half-ret'; tips.push("Retour d'une autre location le matin : retrait possible l'après-midi"); }
+        if(st==='pick'){ cls+=' half-pick'; tips.push("Retrait d'une autre location l'après-midi : retour possible le matin"); }
+        // cliquable s'il peut servir de jour de retrait, ou de jour de retour de la sélection en cours
+        const okStart=canStart(ds);
+        const okEnd=phase===1 && ds>selStart && !rangeHasConflict(selStart,ds);
+        cls+=(okStart||okEnd)?' avail':' blocked';
         if(ds===selStart||ds===selEnd) cls+=' sel';
-        else if(selStart&&selEnd&&ds>selStart&&ds<selEnd) cls+=' inrange'; }
+        else if(selStart&&selEnd&&ds>selStart&&ds<selEnd) cls+=' inrange';
+      }
     }
-    const ttl=cls.includes(' event')?' title="Soirée événement : tarif spécial"':'';
+    const ttl=tips.length?` title="${tips.join(' · ')}"`:'';
     return `<div class="${cls}" data-d="${ds}"${ttl}>${cd}</div>`;
   }
   let html='';
@@ -1290,13 +1320,18 @@ function renderCalendar(){
   $("#calPrev").disabled = (y===nav.getFullYear()&&m===nav.getMonth());
 }
 function pickDay(ds){
-  if(phase===0){ selStart=ds; selEnd=ds; phase=1; }
+  let msg=null;
+  if(phase===0){ if(!canStart(ds)) return; selStart=ds; selEnd=ds; phase=1; }
   else{
-    if(ds<selStart){ selStart=ds; selEnd=ds; }
-    else if(rangeHasConflict(selStart,ds)){ selStart=ds; selEnd=ds; flash("Cette période contient des dates déjà réservées, nouvelle sélection."); }
+    if(ds<=selStart){ if(canStart(ds)){ selStart=ds; selEnd=ds; } }
+    else if(rangeHasConflict(selStart,ds)){
+      if(canStart(ds)){ selStart=ds; selEnd=ds; msg="Cette période contient des dates déjà réservées, nouvelle sélection."; }
+      else msg="L'enceinte est déjà louée sur cette période. Choisissez un autre jour de retour.";
+    }
     else{ selEnd=ds; phase=0; }
   }
-  updateSel(); renderCalendar();
+  if(msg){ render(); flash(msg); } else updateSel();   // flash() réaffiche la sélection au bout de 2,8 s
+  renderCalendar();
 }
 function updateSel(){
   if(selStart&&selEnd){ const n=nights(selStart,selEnd);
@@ -1304,7 +1339,11 @@ function updateSel(){
     else{
       const evN=eventNights(selStart,selEnd);
       const evTxt=evN>0?` · <b style="color:var(--magenta)">★ Soirée événement</b> <span style="opacity:.7">(tarif spécial)</span>`:'';
-      $("#selInfo").innerHTML=`Retrait <b>${fr(selStart)}</b> → retour <b>${fr(selEnd)}</b> · <b>${n} jour${n>1?'s':''} de location</b> <span style="opacity:.7">(jour de retour offert)</span>${evTxt}`;
+      const notes=[];
+      if(dayState.get(selStart)==='ret') notes.push(`retrait <b>l'après-midi</b> (l'enceinte rentre d'une autre location le matin)`);
+      if(dayState.get(selEnd)==='pick') notes.push(`retour <b>le matin</b> (elle repart pour une autre location l'après-midi)`);
+      const shTxt=notes.length?`<br><span style="color:var(--cyan)">⏱ ${notes.join(' · ')}</span>`:'';
+      $("#selInfo").innerHTML=`Retrait <b>${fr(selStart)}</b> → retour <b>${fr(selEnd)}</b> · <b>${n} jour${n>1?'s':''} de location</b> <span style="opacity:.7">(jour de retour offert)</span>${evTxt}${shTxt}`;
     }
   } else $("#selInfo").textContent="Aucune date sélectionnée.";
   render();
@@ -1453,6 +1492,7 @@ $("#submitBtn").addEventListener('click', async ()=>{
     message:msg||null, total, caution:PRODUCT.caution, status:'pending',
     options:{ pay: choice, montant_en_ligne: aPayer, solde_mode: soldeMode, batteries: bat>0,
       batteries_cout: bat, tarif_label: pricing.label, jours: days,
+      retrait_apres_midi: dayState.get(selStart)==='ret', retour_matin: dayState.get(selEnd)==='pick',
       supplement_weekend: wknd,
       livraison: livrOn(), reprise: repriOn(), livraison_cout: livr,
       extras: accList(), accessoires_cout: acc,
