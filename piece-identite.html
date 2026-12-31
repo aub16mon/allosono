@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Envoyer ma pièce d'identité · ALLO SONO</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Aucun script tiers ni mesure d'audience ici : le lien contient un jeton. -->
+<style>
+  :root{--bg:#0a0712;--panel:#16102a;--panel2:#1d1538;--ink:#f6f0ff;--muted:#b3a7d1;--line:rgba(255,255,255,.14);--magenta:#ff2d8e;--violet:#8a4bff;--cyan:#23e6cf;--err:#ff9db8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh;padding:24px 16px 40px}
+  main{max-width:480px;margin:0 auto}
+  .logo{display:inline-block;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-bottom:26px}
+  h1{font-size:1.6rem;line-height:1.2;margin-bottom:8px}
+  p{color:var(--muted)}
+  .sub{margin-bottom:22px}
+  fieldset{border:0;display:flex;gap:8px;margin-bottom:16px}
+  legend{font-weight:600;margin-bottom:8px}
+  .type{flex:1;position:relative}
+  .type input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  .type span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.95rem}
+  .type input:checked+span{border-color:var(--cyan);background:var(--panel2)}
+  .type input:focus-visible+span,.drop input:focus-visible+.box{outline:3px solid var(--cyan);outline-offset:2px}
+  .drop{display:block;position:relative;margin-bottom:12px;cursor:pointer}
+  .drop input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  .box{display:flex;align-items:center;gap:14px;min-height:92px;padding:12px 16px;border:1.5px dashed var(--line);border-radius:14px;background:var(--panel)}
+  .box b{display:block}.box small{color:var(--muted);font-size:.88rem;word-break:break-word}
+  .thumb{flex:none;width:92px;height:66px;border-radius:8px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .drop.ok .box{border-style:solid;border-color:var(--cyan)}
+  button{width:100%;min-height:54px;margin-top:8px;border:0;border-radius:999px;background:linear-gradient(120deg,#d9156f,#7a3bf0);color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .err{color:var(--err);margin-top:12px;min-height:1.5em}
+  .note{font-size:.88rem;margin-top:16px}
+  a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="https://allo-sono.fr/">ALLO SONO</a>
+
+  <section id="load"><p>Chargement…</p></section>
+
+  <section id="msg" hidden>
+    <h1 id="msgT" tabindex="-1"></h1>
+    <p id="msgP"></p>
+    <button id="again" type="button" hidden>Envoyer un autre document</button>
+    <p class="note">Une question ? <a href="https://wa.me/33669111052">WhatsApp 06 69 11 10 52</a></p>
+  </section>
+
+  <form id="form" hidden>
+    <h1>Votre pièce d'identité</h1>
+    <p class="sub" id="sub"></p>
+    <fieldset>
+      <legend>Document</legend>
+      <label class="type"><input type="radio" name="type" value="carte" checked><span>Carte d'identité ou titre de séjour</span></label>
+      <label class="type"><input type="radio" name="type" value="passeport"><span>Passeport</span></label>
+    </fieldset>
+    <label class="drop"><input type="file" id="recto" accept="image/*,application/pdf"><span class="box"><span class="thumb">📷</span><span><b id="lRecto">Recto</b><small>Prendre en photo ou choisir un fichier</small></span></span></label>
+    <label class="drop" id="dVerso"><input type="file" id="verso" accept="image/*,application/pdf"><span class="box"><span class="thumb">📷</span><span><b>Verso</b><small>Prendre en photo ou choisir un fichier</small></span></span></label>
+    <button id="send" type="submit" disabled>Envoyer</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">Le document doit être au nom du locataire, lisible et en cours de validité. Il sert uniquement à votre location, reste dans un espace privé et est supprimé automatiquement au plus tard 7 jours après la date de retour, sauf litige en cours.</p>
+  </form>
+</main>
+<script>
+const API="https://fjadiqwhjatywwwubmqu.supabase.co/functions/v1/piece-identite";
+const MAX=8*1024*1024;
+const $=id=>document.getElementById(id);
+const h=new URLSearchParams(location.hash.slice(1));
+const ref=h.get('ref')||'', token=h.get('t')||'';
+const files={recto:null,verso:null};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fr=d=>d.split('-').reverse().join('/');
+
+function show(id){ ['load','msg','form'].forEach(x=>$(x).hidden=x!==id); }
+function message(t,p,again){ $('msgT').textContent=t; $('msgP').textContent=p; $('again').hidden=!again; show('msg'); $('msgT').focus(); }
+const ERR={
+  lien:["Ce lien n'est pas valide","Ouvrez le lien complet reçu par e-mail, ou écrivez-nous sur WhatsApp."],
+  paiement:["Paiement en cours de confirmation","Réessayez dans une minute avec le lien reçu par e-mail."],
+  termine:["Cette location est terminée ou annulée","Il n'y a plus de document à envoyer."]
+};
+const TXT={
+  taille:"Fichier trop lourd (8 Mo maximum). Essayez avec une photo.",
+  format:"Format non reconnu. Envoyez une photo ou un PDF.",
+  recto:"Ajoutez le document avant d'envoyer."
+};
+const passeport=()=>document.querySelector('input[name=type]:checked').value==='passeport';
+function refresh(){
+  $('dVerso').hidden=passeport();
+  $('lRecto').textContent=passeport()?'Page avec la photo':'Recto';
+  $('send').disabled=!(files.recto&&(passeport()||files.verso));
+}
+
+// Réduit les photos de téléphone (envoi rapide). PDF ou format illisible par le navigateur : envoyé tel quel.
+async function shrink(file){
+  if(!file.type.startsWith('image/')) return file;
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image(); img.src=url; await img.decode();
+    const k=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.88));
+  }catch(e){ return file; }
+  finally{ URL.revokeObjectURL(url); }
+}
+
+for(const side of ['recto','verso']){
+  $(side).addEventListener('change',async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    $('err').textContent=''; files[side]=null; refresh();
+    const drop=e.target.closest('.drop'), th=drop.querySelector('.thumb'), sm=drop.querySelector('small');
+    drop.classList.remove('ok'); th.textContent='📷'; sm.textContent='Préparation…';
+    const out=await shrink(f);
+    if(e.target.files[0]!==f) return;           // un autre fichier a été choisi entre-temps
+    if(out.size>MAX){ $('err').textContent=TXT.taille; sm.textContent='Prendre en photo ou choisir un fichier'; e.target.value=''; return; }
+    files[side]=out; drop.classList.add('ok'); sm.textContent='Ajouté. Toucher pour changer.'; th.textContent='📄';
+    if(out.type==='image/jpeg'){
+      const im=new Image(); im.alt=''; im.onload=()=>URL.revokeObjectURL(im.src); im.src=URL.createObjectURL(out); th.replaceChildren(im);
+    }
+    refresh();
+  });
+}
+document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',refresh));
+$('again').addEventListener('click',()=>show('form'));
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b=$('send'); b.disabled=true; b.textContent='Envoi en cours…'; $('err').textContent='';
+  try{
+    const fd=new FormData(); fd.append('ref',ref); fd.append('token',token);
+    fd.append('recto',files.recto,'recto'); if(!passeport()) fd.append('verso',files.verso,'verso');
+    const r=await fetch(API,{method:'POST',body:fd});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok) return message('Bien reçu, merci !','Votre pièce d\'identité est enregistrée. Vous n\'avez rien d\'autre à envoyer.');
+    if(ERR[d.error]) return message(...ERR[d.error]);
+    $('err').textContent=TXT[d.error]||"L'envoi a échoué. Réessayez, ou écrivez-nous sur WhatsApp au 06 69 11 10 52.";
+  }catch(x){ $('err').textContent="Connexion interrompue. Vérifiez votre réseau et réessayez."; }
+  finally{ b.textContent='Envoyer'; refresh(); }
+});
+
+(async()=>{
+  refresh();
+  if(!ref||!token) return message(...ERR.lien);
+  for(let i=0;;i++){
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'info',ref,token})});
+      const d=await r.json();
+      if(d.error==='paiement'&&i<4){ await wait(3000); continue; }   // Stripe confirme quelques secondes après le retour
+      if(ERR[d.error]) return message(...ERR[d.error]);
+      if(!r.ok) throw 0;
+      $('sub').textContent=`Réservation ${ref}, du ${fr(d.start)} au ${fr(d.end)}. Une minute suffit.`;
+      return d.received ? message('Déjà reçu, merci !','Nous avons bien votre pièce d\'identité.',true) : show('form');
+    }catch(x){ return message('Service momentanément indisponible','Rechargez la page dans un instant.'); }
+  }
+})();
+</script>
+</body>
+</html>

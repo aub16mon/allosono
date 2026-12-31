@@ -128,8 +128,8 @@ function enableMetaPixel(){
     {"@type":"Question","name":"Où et quand récupère-t-on le matériel ?","acceptedAnswer":{"@type":"Answer","text":"Au 53 rue des Batignolles, 75017 Paris, du lundi au vendredi, sur réservation."}},
     {"@type":"Question","name":"Quelle est la puissance de l'enceinte ?","acceptedAnswer":{"@type":"Answer","text":"La JBL PartyBox 520 délivre 400 Watts RMS, largement de quoi sonoriser d'une petite soirée à un événement de 50 à 80 personnes. Batterie intégrée jusqu'à 15 h, roulettes et poignée télescopique : 100 % sans fil et facile à transporter."}},
     {"@type":"Question","name":"Comment connecter ma musique ?","acceptedAnswer":{"@type":"Answer","text":"En Bluetooth 5.4 depuis votre téléphone, ou en filaire via les entrées AUX, USB-C."}},
-    {"@type":"Question","name":"Comment fonctionne la caution ?","acceptedAnswer":{"@type":"Answer","text":"Une caution de 400€ par empreinte bancaire (aucun débit) est demandée : la veille du retrait, nous envoyons un lien sécurisé Stripe pour l'autoriser. Les fonds sont simplement bloqués, puis libérés au retour de l'enceinte en bon état."}},
-    {"@type":"Question","name":"Quel est le tarif ?","acceptedAnswer":{"@type":"Answer","text":"Tarif dégressif à partir de 59€ la journée : plus la location est longue, moins la journée coûte cher. Le prix total s'affiche selon les dates choisies, sans frais ajoutés ensuite. Certaines soirées exceptionnelles (Nouvel An, Fête de la Musique…) ont un tarif spécial, signalé dans le calendrier et affiché avant paiement. Une caution de 400€ par empreinte bancaire (non débitée) est demandée via un lien sécurisé la veille du retrait."}},
+    {"@type":"Question","name":"Comment fonctionne la caution ?","acceptedAnswer":{"@type":"Answer","text":"Une caution de 800€ par empreinte bancaire (aucun débit) est demandée : la veille du retrait, nous envoyons un lien sécurisé Stripe pour l'autoriser. Les fonds sont simplement bloqués, puis libérés au retour de l'enceinte en bon état."}},
+    {"@type":"Question","name":"Quel est le tarif ?","acceptedAnswer":{"@type":"Answer","text":"Tarif dégressif à partir de 59€ la journée : plus la location est longue, moins la journée coûte cher. Le prix total s'affiche selon les dates choisies, sans frais ajoutés ensuite. Certaines soirées exceptionnelles (Nouvel An, Fête de la Musique…) ont un tarif spécial, signalé dans le calendrier et affiché avant paiement. Une caution de 800€ par empreinte bancaire (non débitée) est demandée via un lien sécurisé la veille du retrait."}},
     {"@type":"Question","name":"Peut-on louer une enceinte pour un anniversaire à Paris ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ALLO SONO propose la location de la JBL PartyBox 520 pour les anniversaires à Paris et en Île-de-France. 400 Watts, lumières intégrées, connexion Bluetooth, parfait pour une fête réussie."}},
     {"@type":"Question","name":"Où louer une enceinte Bluetooth puissante à Paris 17 ?","acceptedAnswer":{"@type":"Answer","text":"ALLO SONO est situé au 53 rue des Batignolles, Paris 17e. Nous proposons la location de la JBL PartyBox 520, une enceinte de 400 Watts avec lumières intégrées, idéale pour toutes vos soirées."}},
     {"@type":"Question","name":"Peut-on louer une sono pour un mariage à Paris ?","acceptedAnswer":{"@type":"Answer","text":"Oui, la JBL PartyBox 520 est idéale pour sonoriser un vin d'honneur ou une soirée dansante. Deux entrées XLR permettent de brancher un micro pour les discours."}},
@@ -716,7 +716,7 @@ function enableMetaPixel(){
           <li><span class="i">🧳</span><div><b>Facile à déplacer</b>, roulettes larges et poignée télescopique : on la tracte comme une valise, pas besoin de la porter.</div></li>
           <li><span class="i">🛡️</span><div><b>Caution non débitée</b>, une simple empreinte bancaire (aucun prélèvement), libérée systématiquement au retour. Sans chèque.</div></li>
         </ul>
-        <div class="pprice"><span class="from">À partir de</span><span class="amt">59€</span><span class="per">/ jour</span><span class="cau">· caution 400€ par empreinte</span></div>
+        <div class="pprice"><span class="from">À partir de</span><span class="amt">59€</span><span class="per">/ jour</span><span class="cau">· caution 800€ par empreinte</span></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
           <span style="padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;color:var(--muted)">1 jour · <b style="color:var(--ink)">59€</b></span>
           <span style="padding:7px 14px;border-radius:999px;border:1px solid rgba(35,230,207,.4);background:rgba(35,230,207,.07);font-size:.82rem;color:var(--cyan)">🎉 Week-end (3j) · <b>99€</b> <span style="opacity:.7;font-size:.75rem">au lieu de 177€</span></span>
@@ -863,7 +863,7 @@ function enableMetaPixel(){
         <div class="sum-row" id="rowDelivery" style="display:none"><span id="sDeliveryLabel">Livraison &amp; reprise 🚚</span><b id="sDelivery" style="color:var(--amber)">+39€</b></div>
         <div class="sum-row" id="rowPromo" style="display:none"><span>Code promo 🎁</span><b id="sPromo" style="color:var(--cyan)">-5€</b></div>
         <div class="sum-total"><span>Total location</span><span style="display:flex;align-items:baseline;gap:10px"><span id="sStrike" style="display:none;font-family:var(--display);font-size:1.15rem;color:var(--muted);text-decoration:line-through;opacity:.55"></span><span class="amt" id="sTotal">—</span></span></div>
-        <div class="sum-cau">🛡️ Caution : <b style="color:var(--ink)">empreinte bancaire de 400€</b> (aucun débit), à valider via un lien sécurisé envoyé <b>la veille du retrait</b>, libérée au retour du matériel en bon état.<br><span style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.78rem;color:var(--cyan);opacity:.8">✨ Sans chèque · empreinte 100 % sécurisée par Stripe</span></div>
+        <div class="sum-cau">🛡️ Caution : <b style="color:var(--ink)">empreinte bancaire de 800€</b> (aucun débit), à valider via un lien sécurisé envoyé <b>la veille du retrait</b>, libérée au retour du matériel en bon état.<br><span style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.78rem;color:var(--cyan);opacity:.8">✨ Sans chèque · empreinte 100 % sécurisée par Stripe</span></div>
 
         <div class="payopt">
           <div class="po-title">Comment souhaitez-vous régler ?</div>
@@ -880,10 +880,10 @@ function enableMetaPixel(){
           <div class="online-amt"><span>À régler en ligne maintenant</span><div style="display:flex;align-items:center;gap:10px"><b id="sOnline">—</b><img src="images/Powered by Stripe - blurple.svg" alt="Powered by Stripe" height="18" style="opacity:.85;flex-shrink:0"></div></div>
         </div>
 
-        <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:18px 0 14px;cursor:pointer"><input type="checkbox" id="acceptCgv" class="opt-check" style="margin-top:2px"> <span>J'accepte les <a data-legal="cgv" style="color:var(--cyan);cursor:pointer">CGV</a> et le <a data-legal="cgv" style="color:var(--cyan);cursor:pointer">contrat de location</a> (caution par empreinte bancaire de 400 €, responsabilité plafonnée à la valeur de remplacement à neuf de l'ensemble du matériel loué). <b style="color:var(--ink)">Je reconnais que ma location porte sur des dates déterminées et qu'elle ne bénéficie donc pas du droit de rétractation</b> (art. L221-28 12° du code de la consommation).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:18px 0 14px;cursor:pointer"><input type="checkbox" id="acceptCgv" class="opt-check" style="margin-top:2px"> <span>J'accepte les <a data-legal="cgv" style="color:var(--cyan);cursor:pointer">CGV</a> et le <a data-legal="cgv" style="color:var(--cyan);cursor:pointer">contrat de location</a> (caution par empreinte bancaire de 800 €, responsabilité plafonnée à la valeur de remplacement à neuf de l'ensemble du matériel loué). <b style="color:var(--ink)">Je reconnais que ma location porte sur des dates déterminées et qu'elle ne bénéficie donc pas du droit de rétractation</b> (art. L221-28 12° du code de la consommation).</span></label>
         <button class="btn btn-primary" id="submitBtn">Valider ma commande →</button>
         <div class="err" id="formErr">Sélectionnez des dates et renseignez vos coordonnées.</div>
-        <p style="color:var(--muted);font-size:.78rem;margin-top:14px;text-align:center">Paiement sécurisé Stripe · vos dates sont bloquées une fois le paiement reçu · caution par empreinte bancaire (400€)</p>
+        <p style="color:var(--muted);font-size:.78rem;margin-top:14px;text-align:center">Paiement sécurisé Stripe · vos dates sont bloquées une fois le paiement reçu · caution par empreinte bancaire (800€)</p>
       </div>
     </div>
   </div>
@@ -947,7 +947,7 @@ function enableMetaPixel(){
       <div class="qa reveal"><button>Puis-je brancher un micro ? <span class="pm">+</span></button><div class="a"><p>Oui, l'enceinte dispose de <b>deux entrées XLR</b> (micro, guitare ou console DJ), parfait pour le karaoké, un discours ou un petit live. Le micro n'est pas inclus pour le moment : écrivez-nous si vous en avez besoin.</p></div></div>
       <div class="qa reveal"><button>Batterie ou secteur ? Faut-il une prise ? <span class="pm">+</span></button><div class="a"><p>Les deux, au choix ! La 520 a une <b>batterie intégrée</b> (jusqu'à <b>15 h</b> d'autonomie, ~8 h à fort volume) : elle fonctionne <b>100 % sans fil</b>, sans aucune prise (jardin, piscine, plein air, campagne). Vous pouvez aussi la <b>brancher sur secteur</b> : dans ce cas <b>elle joue et recharge sa batterie en même temps</b>, donc aucune limite de durée. Charge rapide : 10 min = +2 h.</p></div></div>
       <div class="qa reveal"><button>Comment se passe le paiement ? <span class="pm">+</span></button><div class="a"><p>À la réservation, vous payez en ligne par carte (sécurisé Stripe) : soit un <b>acompte de 30 %</b>, soit la <b>totalité</b>. Si vous choisissez l'acompte, le <b>solde</b> se règle au retrait, en <b>espèces</b> ou via un <b>lien de paiement Stripe</b> que nous vous envoyons. Vos dates sont bloquées dès réception du paiement.</p></div></div>
-      <div class="qa reveal"><button>Comment fonctionne la caution ? <span class="pm">+</span></button><div class="a"><p>Une caution de <b>400€ par empreinte bancaire</b> est demandée. La <b>veille du retrait</b>, nous vous envoyons un lien sécurisé Stripe pour l'autoriser : <b>aucun montant n'est débité</b>, les fonds sont juste bloqués. L'empreinte est <b>libérée au retour</b> de l'enceinte en bon état. Plus besoin de chèque !</p></div></div>
+      <div class="qa reveal"><button>Comment fonctionne la caution ? <span class="pm">+</span></button><div class="a"><p>Une caution de <b>800€ par empreinte bancaire</b> est demandée. La <b>veille du retrait</b>, nous vous envoyons un lien sécurisé Stripe pour l'autoriser : <b>aucun montant n'est débité</b>, les fonds sont juste bloqués. L'empreinte est <b>libérée au retour</b> de l'enceinte en bon état. Plus besoin de chèque !</p></div></div>
       <div class="qa reveal"><button>Quelle est la durée d'une location ? <span class="pm">+</span></button><div class="a"><p>La location se fait <b>à la journée</b> : le tarif est <b>dégressif</b>, à partir de <b>59 € la journée</b> — plus la location est longue, moins la journée coûte cher. Sélectionnez vos dates dans le calendrier : le <b>prix total s'affiche immédiatement</b>, sans frais ajoutés ensuite. Certaines soirées exceptionnelles (Nouvel An, Fête de la Musique…) ont un <b>tarif spécial</b>, signalées par une ★ dans le calendrier et affichées avant paiement.</p></div></div>
       <div class="qa reveal"><button>Je suis pressé, puis-je réserver en urgence ? <span class="pm">+</span></button><div class="a"><p>Si la date est libre dans le calendrier, oui ! Pour une demande de dernière minute, le plus rapide est de nous écrire directement sur <b>WhatsApp au 06 69 11 10 52</b>.</p></div></div>
       <div class="qa reveal"><button>Et en cas de casse ou de dommage ? <span class="pm">+</span></button><div class="a"><p>La caution sert précisément à couvrir un éventuel dommage. En cas de souci, on en discute ensemble et on évalue les frais réels, mais dans l'immense majorité des cas, tout se passe sans accroc.</p></div></div>
@@ -1053,6 +1053,8 @@ function enableMetaPixel(){
     <h3>Réservation confirmée !</h3>
     <p>Paiement reçu. Vos dates sont <b style="color:var(--ink)">bloquées</b> et vous allez recevoir un e-mail de confirmation.</p>
     <div class="ref" id="refNumOk">—</div>
+    <p id="pieceTxt" style="margin-top:14px">Dernière étape : votre <b style="color:var(--ink)">pièce d'identité</b>, à envoyer avec le lien contenu dans l'e-mail. Sans elle, le matériel ne peut pas être remis.</p>
+    <a class="btn btn-primary" id="pieceBtn" style="display:none;width:100%;justify-content:center;margin-top:14px">Envoyer ma pièce d'identité →</a>
     <button class="btn btn-ghost" id="closeModal" style="width:100%;justify-content:center;margin-top:16px">Fermer</button>
   </div>
 
@@ -1085,7 +1087,7 @@ function enableMetaPixel(){
 <script>
 
 /* ====== CONFIG (modifiable) ====== */
-const PRODUCT = { name:"JBL PartyBox 520", price:59, extraDay:20, caution:400 };
+const PRODUCT = { name:"JBL PartyBox 520", price:59, extraDay:20, caution:800 };
 
 /* ====== TARIF DÉGRESSIF : 1j 59€ · 2j 79€ · 3j 99€ · puis +20€/jour ======
    AUCUNE majoration week-end (2026-11-23) : le week-end type Ven -> Lun
@@ -1488,7 +1490,10 @@ $("#submitBtn").addEventListener('click', async ()=>{
   const soldeMode=(choice==='acompte')?getSoldeMode():null;
   const aPayer=montantAPayer(total,choice);
 
-  const row={ ref, start_date:selStart, end_date:selEnd, name, email:email||null, phone:phone||null,
+  // Jeton du lien d'envoi de la pièce d'identité, gardé dans l'onglet pour le retour de Stripe
+  const idTok=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
+  if(idTok){ try{ sessionStorage.setItem('piece_'+ref,idTok); }catch(e){} }
+  const row={ ...(idTok?{id_doc_token:idTok}:{}), ref, start_date:selStart, end_date:selEnd, name, email:email||null, phone:phone||null,
     message:msg||null, total, caution:PRODUCT.caution, status:'pending',
     options:{ pay: choice, montant_en_ligne: aPayer, solde_mode: soldeMode, batteries: bat>0,
       batteries_cout: bat, tarif_label: pricing.label, jours: days,
@@ -1592,12 +1597,12 @@ const LEGAL = {
     • la <b>totalité</b> à la réservation.<br>
     Aucune donnée bancaire n'est stockée par ALLO SONO.</p>
     <h4>5. Caution (empreinte bancaire)</h4>
-    <p>Une <b>empreinte bancaire de 400 €</b> est exigée à titre de garantie. La veille du retrait, un lien sécurisé Stripe est envoyé au locataire pour l'autoriser : <b>aucun montant n'est débité</b>, la somme est simplement <b>bloquée</b> sur la carte, puis <b>libérée au retour</b> du matériel en bon état de fonctionnement. L'empreinte expire automatiquement après quelques jours.</p>
-    <p>Cette empreinte de 400 € <b>ne limite pas</b> la responsabilité du locataire : en cas de dommage, de perte ou de vol, l'empreinte est capturée et le locataire reste redevable du solde éventuel dans les conditions de l'article 7.</p>
+    <p>Une <b>empreinte bancaire de 800 €</b> est exigée à titre de garantie. La veille du retrait, un lien sécurisé Stripe est envoyé au locataire pour l'autoriser : <b>aucun montant n'est débité</b>, la somme est simplement <b>bloquée</b> sur la carte, puis <b>libérée au retour</b> du matériel en bon état de fonctionnement. L'empreinte expire automatiquement après quelques jours.</p>
+    <p>Cette empreinte de 800 € <b>ne limite pas</b> la responsabilité du locataire : en cas de dommage, de perte ou de vol, l'empreinte est capturée et le locataire reste redevable du solde éventuel dans les conditions de l'article 7.</p>
     <h4>6. Retrait et retour du matériel</h4>
     <p>Le matériel est à retirer et à restituer au <b>53 rue des Batignolles, 75017 Paris</b>, du lundi au vendredi, aux dates convenues lors de la réservation. Tout retard de retour non signalé sera facturé à la journée supplémentaire.</p>
     <h4>7. Responsabilité du locataire</h4>
-    <p>Le locataire s'engage à utiliser le matériel conformément à sa destination, à ne pas le sous-louer, et à le restituer dans l'état dans lequel il l'a reçu. En cas de dommage, de perte ou de vol, le locataire est responsable des frais de réparation ou de remplacement <b>à concurrence de la valeur de remplacement à neuf (prix de revente conseillé) de l'ensemble du matériel loué et de ses accessoires</b>, telle que constatée au jour du sinistre. À titre indicatif, le PRC de l'enceinte JBL PartyBox 520 s'élève à <b>800 €</b> ; le montant total dépend du matériel effectivement loué (accessoires compris). L'empreinte de caution (400 €) est alors capturée en priorité, et le <b>solde éventuel reste dû</b> par le locataire sur la base du contrat de location accepté.</p>
+    <p>Le locataire s'engage à utiliser le matériel conformément à sa destination, à ne pas le sous-louer, et à le restituer dans l'état dans lequel il l'a reçu. En cas de dommage, de perte ou de vol, le locataire est responsable des frais de réparation ou de remplacement <b>à concurrence de la valeur de remplacement à neuf (prix de revente conseillé) de l'ensemble du matériel loué et de ses accessoires</b>, telle que constatée au jour du sinistre. À titre indicatif, le PRC de l'enceinte JBL PartyBox 520 s'élève à <b>800 €</b> ; le montant total dépend du matériel effectivement loué (accessoires compris). L'empreinte de caution (800 €) est alors capturée en priorité, et le <b>solde éventuel reste dû</b> par le locataire sur la base du contrat de location accepté.</p>
     <h4>8. Annulation</h4>
     <p>Toute annulation doit être notifiée par e-mail ou WhatsApp. L'acompte versé n'est pas remboursable. En cas d'annulation moins de 48h avant le retrait, la totalité du montant dû est conservée. En cas de force majeure dûment justifiée, un avoir ou un report pourra être proposé.</p>
     <h4>9. Droit de rétractation</h4>
@@ -1613,17 +1618,17 @@ const LEGAL = {
     <h4>Responsable du traitement</h4>
     <p><b>OKULO PRODUCTIONS</b>, bonjour@allo-sono.fr · <a href="tel:+33669111052" style="color:var(--cyan)">06 69 11 10 52</a></p>
     <h4>Données collectées</h4>
-    <p>Lors d'une réservation, nous collectons : nom et prénom, adresse e-mail, numéro de téléphone, dates de location, et tout message facultatif. Ces données sont strictement nécessaires au traitement de votre réservation.</p>
+    <p>Lors d'une réservation, nous collectons : nom et prénom, adresse e-mail, numéro de téléphone, dates de location, et tout message facultatif. Avant le retrait, nous demandons aussi une copie de votre pièce d'identité, pour vérifier l'identité du locataire. Ces données sont strictement nécessaires au traitement de votre réservation.</p>
     <h4>Finalités du traitement</h4>
     <ul><li>Gestion des réservations et des paiements</li><li>Envoi de la confirmation de réservation</li><li>Suivi de la relation client</li><li>Obligations légales et comptables</li></ul>
     <h4>Sous-traitants</h4>
     <p><b>Stripe</b> (paiement) : les données bancaires sont traitées exclusivement par Stripe et ne transitent jamais par nos serveurs. Stripe est certifié PCI-DSS.<br>
-    <b>Supabase</b> (base de données) : les données de réservation sont stockées dans une base sécurisée hébergée en Europe.<br>
+    <b>Supabase</b> (base de données et fichiers) : les données de réservation et la copie de pièce d'identité sont stockées dans une base sécurisée hébergée en Europe.<br>
     <b>Resend</b> (e-mails) : utilisé pour l'envoi des e-mails de confirmation de réservation.<br>
     <b>GitHub Pages</b> (hébergement du site) : aucune donnée personnelle n'est transmise à GitHub dans le cadre de la navigation.<br>
     <b>Meta Platforms Ireland</b> (mesure d'audience publicitaire) : uniquement si vous acceptez les cookies via le bandeau. Transfert hors UE encadré par les clauses contractuelles types.</p>
     <h4>Durée de conservation</h4>
-    <p>Les données sont conservées 3 ans à compter de la dernière réservation, conformément aux obligations comptables et fiscales françaises.</p>
+    <p>Les données sont conservées 3 ans à compter de la dernière réservation, conformément aux obligations comptables et fiscales françaises. La <b>copie de pièce d'identité</b> est supprimée automatiquement au plus tard 7 jours après la date de retour prévue, sauf litige en cours (non-restitution, vol ou dommage), auquel cas elle est conservée jusqu'à son règlement.</p>
     <h4>Vos droits</h4>
     <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de portabilité et d'opposition. Pour l'exercer : <a href="mailto:bonjour@allo-sono.fr" style="color:var(--cyan)">bonjour@allo-sono.fr</a>. Vous pouvez également introduire une réclamation auprès de la <b>CNIL</b> (cnil.fr).</p>
     <h4>Cookies</h4>
@@ -1714,6 +1719,12 @@ window.addEventListener('load', syncSummarySticky);
   const paye=new URLSearchParams(location.search).get('paye');
   if(paye){
     $("#refNumOk").textContent=paye;
+    let tok=null; try{ tok=sessionStorage.getItem('piece_'+paye); }catch(e){}
+    if(tok){
+      $("#pieceTxt").innerHTML='Dernière étape : prenez en photo votre <b style="color:var(--ink)">pièce d\'identité</b>. Une minute suffit, et sans elle le matériel ne peut pas être remis.';
+      $("#pieceBtn").href=`piece-identite.html#ref=${encodeURIComponent(paye)}&t=${tok}`;
+      $("#pieceBtn").style.display='flex';
+    }
     $("#modalStep1").style.display='none';
     $("#modalStep2").style.display='block';
     $("#modal").classList.add('show');
